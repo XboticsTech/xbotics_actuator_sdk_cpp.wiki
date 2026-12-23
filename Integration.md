@@ -8,7 +8,7 @@ The SDK ships as prebuilt shared libraries. Keep the CMake configuration, header
 
 在目标机运行 `uname -m` 和 `dpkg --print-architecture`。以用户空间 ABI 为准。例如 64 位内核可能运行 32 位应用。
 
-Check the target userspace ABI with `dpkg --print-architecture`. A 64-bit kernel can run a 32-bit userspace. Download the matching archive and `SHA256SUMS` from [v1.5.1](https://github.com/XboticsTech/pnd_actuator_sdk_cpp/releases/tag/v1.5.1) into an empty directory.
+Check the target userspace ABI with `dpkg --print-architecture`. A 64-bit kernel can run a 32-bit userspace. Download the matching archive and `SHA256SUMS` from [v1.5.1](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/tag/v1.5.1) into an empty directory.
 
 | Ubuntu ABI | SDK directory | Application ABI |
 |---|---|---|

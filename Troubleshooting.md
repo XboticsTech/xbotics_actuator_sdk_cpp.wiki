@@ -13,6 +13,6 @@
 
 ## 提交问题 · Report an issue
 
-请在 [GitHub Issues](https://github.com/XboticsTech/pnd_actuator_sdk_cpp/issues) 附上系统版本、架构、SDK 版本、最小复现步骤和脱敏后的错误信息。请删除密码、令牌、设备序列号和内部网络信息。
+请在 [GitHub Issues](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/issues) 附上系统版本、架构、SDK 版本、最小复现步骤和脱敏后的错误信息。请删除密码、令牌、设备序列号和内部网络信息。
 
 Include the OS, target ABI, SDK version, reproduction steps and redacted errors. Remove credentials, serial numbers and internal network details.
