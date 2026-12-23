@@ -2,11 +2,11 @@
 
 # Xbotics Actuator SDK for C++
 
-**Linux · v1.5.1** · [Download packages](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/tag/v1.5.1) · [Repository](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp)
+[![SDK](https://img.shields.io/github/v/release/XboticsTech/xbotics_actuator_sdk_cpp?label=SDK)](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest) · [Download packages](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest) · [Repository](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp)
 
 ## First connection
 
-1. [Install the SDK](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Integration) and run `sdk_version`. Both libraries should report `1.5.1`. This step works offline.
+1. [Install the SDK](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Integration) and run `sdk_version`. Both versions should match the release you downloaded. This step works offline.
 2. [Discover your actuators](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Discovery-and-feedback) and run `read_feedback`. The example reads position, velocity and device errors without sending motion commands.
 
 ## Working with the SDK

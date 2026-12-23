@@ -10,17 +10,19 @@ SDK 已提供预编译动态库。请将同一版本的 `cmake/`、`include/` �
 
 | 命令输出 | 平台 | 下载 |
 |---|---|---|
-| `amd64` | Linux x86_64 | [x86_64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-x86_64.tar.gz) |
-| `arm64` | Linux ARM64 | [arm64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-arm64.tar.gz) |
-| `armhf` | Linux ARMv7 hard-float | [armv7l.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-armv7l.tar.gz) |
+| `amd64` | Linux x86_64 | [x86_64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest/download/xbotics-actuator-sdk-cpp-linux-x86_64.tar.gz) |
+| `arm64` | Linux ARM64 | [arm64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest/download/xbotics-actuator-sdk-cpp-linux-arm64.tar.gz) |
+| `armhf` | Linux ARMv7 hard-float | [armv7l.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest/download/xbotics-actuator-sdk-cpp-linux-armv7l.tar.gz) |
 
-将一个安装包和 [SHA256SUMS](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/SHA256SUMS) 保存到同一个空目录，在该目录运行以下命令。确认所选文件校验通过后再继续。
+将一个安装包和 [xbotics-sha256.txt](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest/download/xbotics-sha256.txt) 保存到同一个空目录，在该目录运行以下命令。确认所选文件校验通过后再继续。
 
 ```sh
-sha256sum --check --ignore-missing SHA256SUMS &&
-tar -xzf pnd-actuator-sdk-cpp-1.5.1-linux-*.tar.gz &&
-cd pnd-actuator-sdk-cpp-1.5.1-linux-*/
+sha256sum --check --ignore-missing xbotics-sha256.txt &&
+tar -xzf xbotics-actuator-sdk-cpp-linux-*.tar.gz &&
+cd xbotics-actuator-sdk-cpp/
 ```
+
+如需复现已有部署，请从[历史版本](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases)选择指定版本，并使用该版本随附的校验文件。升级时请解压到新目录，避免混用不同版本的库和头文件。
 
 ### 在 Ubuntu 22.04 上编译示例
 
@@ -33,12 +35,7 @@ cmake --build build --parallel
 ./build/sdk_version
 ```
 
-预期输出
-
-```text
-C++ SDK 1.5.1
-Core 1.5.1
-```
+确认 `C++ SDK` 和 `Core` 两行的版本号都与所下载的版本一致。
 
 如需连接设备，请前往[设备发现与反馈](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Discovery-and-feedback-zh-CN)。如需编译自己的应用，请继续阅读下文。
 

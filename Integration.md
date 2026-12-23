@@ -10,17 +10,19 @@ On the target Ubuntu system, run `dpkg --print-architecture`. Select the matchin
 
 | Command output | Platform | Download |
 |---|---|---|
-| `amd64` | Linux x86_64 | [x86_64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-x86_64.tar.gz) |
-| `arm64` | Linux ARM64 | [arm64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-arm64.tar.gz) |
-| `armhf` | Linux ARMv7 hard-float | [armv7l.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-armv7l.tar.gz) |
+| `amd64` | Linux x86_64 | [x86_64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest/download/xbotics-actuator-sdk-cpp-linux-x86_64.tar.gz) |
+| `arm64` | Linux ARM64 | [arm64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest/download/xbotics-actuator-sdk-cpp-linux-arm64.tar.gz) |
+| `armhf` | Linux ARMv7 hard-float | [armv7l.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest/download/xbotics-actuator-sdk-cpp-linux-armv7l.tar.gz) |
 
-Save one archive and [SHA256SUMS](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/SHA256SUMS) in an empty directory. Run these commands there. Continue only if the selected file reports `OK`.
+Save one archive and [xbotics-sha256.txt](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest/download/xbotics-sha256.txt) in an empty directory. Run these commands there. Continue only if the selected file reports `OK`.
 
 ```sh
-sha256sum --check --ignore-missing SHA256SUMS &&
-tar -xzf pnd-actuator-sdk-cpp-1.5.1-linux-*.tar.gz &&
-cd pnd-actuator-sdk-cpp-1.5.1-linux-*/
+sha256sum --check --ignore-missing xbotics-sha256.txt &&
+tar -xzf xbotics-actuator-sdk-cpp-linux-*.tar.gz &&
+cd xbotics-actuator-sdk-cpp/
 ```
+
+For reproducible deployments, choose a specific tag from [all releases](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases) and use its matching checksums. Extract each upgrade into a fresh directory to keep headers and libraries together.
 
 ### Build the examples on Ubuntu 22.04
 
@@ -33,12 +35,7 @@ cmake --build build --parallel
 ./build/sdk_version
 ```
 
-Expected output
-
-```text
-C++ SDK 1.5.1
-Core 1.5.1
-```
+Check that both `C++ SDK` and `Core` report the version you downloaded.
 
 To test a device now, go to [Discovery and feedback](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Discovery-and-feedback). To build your own application, continue below.
 

@@ -2,11 +2,11 @@
 
 # Xbotics 执行器 C++ SDK
 
-**Linux · v1.5.1** · [下载安装包](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/tag/v1.5.1) · [仓库首页](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/blob/main/README.zh-CN.md)
+[![SDK](https://img.shields.io/github/v/release/XboticsTech/xbotics_actuator_sdk_cpp?label=SDK)](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest) · [下载安装包](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/latest) · [仓库首页](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/blob/main/README.zh-CN.md)
 
 ## 首次连接
 
-1. [安装 SDK](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Integration-zh-CN)，离线运行 `sdk_version`。两个库都应显示 `1.5.1`。
+1. [安装 SDK](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Integration-zh-CN)，离线运行 `sdk_version`。两个库的版本号都应与所下载的版本一致。
 2. [发现执行器](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Discovery-and-feedback-zh-CN)，运行 `read_feedback`。示例会读取位置、速度和设备错误码，不发送运动指令。
 
 ## 开发与支持
