@@ -1,16 +1,22 @@
 [English](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Home) · **简体中文**
 
-# Xbotics 执行器 C++ SDK 1.5.1
+# Xbotics 执行器 C++ SDK
 
-[下载 v1.5.1](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/tag/v1.5.1) · [仓库](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp) · [Python SDK](https://github.com/XboticsTech/xbotics_actuator_sdk_python)
+**Linux · v1.5.1** · [下载安装包](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/tag/v1.5.1) · [仓库首页](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/blob/main/README.zh-CN.md)
 
-先运行离线示例 `sdk_version`。确认两个库都显示 1.5.1 后，再接入执行器网络，运行 `read_feedback` 读取一帧反馈。两个示例都不会发送运动指令。
+## 首次连接
 
-| 指南 | 内容 |
+1. [安装 SDK](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Integration-zh-CN)，离线运行 `sdk_version`。两个库都应显示 `1.5.1`。
+2. [发现执行器](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Discovery-and-feedback-zh-CN)，运行 `read_feedback`。示例会读取位置、速度和设备错误码，不发送运动指令。
+
+## 开发与支持
+
+| 任务 | 文档 |
 |---|---|
-| [安装与 CMake 集成](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Integration-zh-CN) | 选择 Linux 安装包、校验文件并链接应用程序。 |
-| [设备发现与反馈](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Discovery-and-feedback-zh-CN) | 配置认证、按族名发现设备并读取反馈。 |
-| [接口速查](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/API-zh-CN) | 查阅 C++ 方法、头文件及对象生命周期。 |
-| [故障排查](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Troubleshooting-zh-CN) | 排查动态库、网络和认证错误。 |
+| 将 SDK 接入现有 C++ 工程或部署到目标设备 | [CMake 集成](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Integration-zh-CN) |
+| 查找头文件、方法签名和数据生命周期 | [接口速查](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/API-zh-CN) |
+| 解决动态库缺失、认证失败或反馈超时 | [故障排查](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Troubleshooting-zh-CN) |
 
-Linux x86_64 已在本机通过离线检查，ARM64 和 ARMv7 hard-float 已通过 QEMU 离线检查。尚未进行在线认证和执行器实机测试。
+**兼容性** — 头文件与动态库应来自同一版本。已有项目可继续使用 `PNDrive::Cpp` 构建目标和 `Pnd` 命名空间。
+
+Linux x86_64 已在本机完成离线验证，ARM64 和 ARMv7 hard-float 通过 QEMU 完成离线验证。验证范围不包括在线认证和实机操作。

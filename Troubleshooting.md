@@ -15,7 +15,9 @@
 
 ## Report an issue
 
-Include the OS, target ABI, SDK version, steps to reproduce and redacted errors in [GitHub Issues](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/issues). Remove credentials, serial numbers and internal network details.
+[Report a problem](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/issues/new?template=sdk-support.md) with your OS, architecture, SDK version and the first failing step.
+
+**Issues are public.** Remove credentials, serial numbers, internal addresses and customer data before sharing logs or screenshots.
 
 ---
 

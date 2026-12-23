@@ -15,7 +15,9 @@
 
 ## 提交问题
 
-请在 [GitHub Issues](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/issues) 附上系统版本、目标架构、SDK 版本、复现步骤和脱敏后的报错。请移除凭据、序列号和内部网络信息。
+[提交问题](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/issues/new?template=sdk-support-zh.md)时，请提供系统版本、目标架构、SDK 版本和首次出现错误的操作步骤。
+
+**问题页面对外公开。** 上传日志或截图前，请移除凭据、序列号、内网地址和客户数据。
 
 ---
 

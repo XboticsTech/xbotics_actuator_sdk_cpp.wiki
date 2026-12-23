@@ -1,16 +1,22 @@
 **English** · [简体中文](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Home-zh-CN)
 
-# Xbotics actuator C++ SDK 1.5.1
+# Xbotics Actuator SDK for C++
 
-[Download v1.5.1](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/tag/v1.5.1) · [Repository](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp) · [Python SDK](https://github.com/XboticsTech/xbotics_actuator_sdk_python)
+**Linux · v1.5.1** · [Download packages](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/tag/v1.5.1) · [Repository](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp)
 
-Start by running `sdk_version` offline. Once both libraries report 1.5.1, connect to the actuator network and use `read_feedback` to request one frame. Neither example sends motion commands.
+## First connection
 
-| Guide | What you will learn |
+1. [Install the SDK](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Integration) and run `sdk_version`. Both libraries should report `1.5.1`. This step works offline.
+2. [Discover your actuators](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Discovery-and-feedback) and run `read_feedback`. The example reads position, velocity and device errors without sending motion commands.
+
+## Working with the SDK
+
+| Task | Guide |
 |---|---|
-| [Installation and CMake integration](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Integration) | Choose a Linux package, verify its checksum and link your application. |
-| [Discovery and feedback](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Discovery-and-feedback) | Configure authentication, discover a device family and read feedback. |
-| [API reference](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/API) | Look up C++ methods, headers and object lifetimes. |
-| [Troubleshooting](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Troubleshooting) | Diagnose library, network and authentication errors. |
+| Link an existing C++ project or deploy it to a target device | [CMake integration](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Integration) |
+| Find headers, method signatures and data lifetimes | [API reference](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/API) |
+| Diagnose missing libraries, authentication errors or timeouts | [Troubleshooting](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Troubleshooting) |
 
-Offline checks ran natively on Linux x86_64 and under QEMU for ARM64 and ARMv7 hard-float. Live authentication and hardware operation have not been tested.
+**Compatibility** — Use the headers and libraries from the same release. Existing applications can keep the `PNDrive::Cpp` target and `Pnd` namespace.
+
+Offline checks ran natively on Linux x86_64 and under QEMU for ARM64 and ARMv7 hard-float. They do not cover live authentication or hardware operation.

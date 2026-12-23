@@ -4,34 +4,43 @@
 
 SDK 已提供预编译动态库。请将同一版本的 `cmake/`、`include/` 和 `lib/` 放在一起。只需编译示例和应用程序。
 
-## 1. 选择安装包
+## 1. 下载与校验
 
-在目标机运行 `uname -m` 和 `dpkg --print-architecture`。64 位内核也可能运行 32 位应用，请以目标用户空间的 ABI 为准。
+在目标 Ubuntu 系统上运行 `dpkg --print-architecture`。如果结果与 `uname -m` 显示的内核架构不同，请按前者选择安装包。
 
-| Ubuntu ABI | SDK 目录 | 应用架构 |
+| 命令输出 | 平台 | 下载 |
 |---|---|---|
-| amd64 | linux_x86_64 | x86-64 |
-| arm64 | linux_arm64 | AArch64 |
-| armhf | linux_armv7l | ARMv7 hard-float |
+| `amd64` | Linux x86_64 | [x86_64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-x86_64.tar.gz) |
+| `arm64` | Linux ARM64 | [arm64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-arm64.tar.gz) |
+| `armhf` | Linux ARMv7 hard-float | [armv7l.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-armv7l.tar.gz) |
 
-从 [v1.5.1](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/tag/v1.5.1) 下载一个对应架构的压缩包和 `SHA256SUMS`，放入空目录。以下命令适用于 Ubuntu 22.04。请在下载目录执行，校验失败时停止操作。
+将一个安装包和 [SHA256SUMS](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/SHA256SUMS) 保存到同一个空目录，在该目录运行以下命令。确认所选文件校验通过后再继续。
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS &&
 tar -xzf pnd-actuator-sdk-cpp-1.5.1-linux-*.tar.gz &&
-cd pnd-actuator-sdk-cpp-1.5.1-linux-*/ &&
-sudo apt-get install build-essential cmake libssl3 libuv1 &&
-cmake -S . -B build &&
-cmake --build build --parallel &&
+cd pnd-actuator-sdk-cpp-1.5.1-linux-*/
+```
+
+### 在 Ubuntu 22.04 上编译示例
+
+如果已克隆仓库，可在仓库根目录从这一步开始。版本检查无需设备或凭据。
+
+```sh
+sudo apt-get install build-essential cmake libssl3 libuv1
+cmake -S . -B build
+cmake --build build --parallel
 ./build/sdk_version
 ```
 
-离线示例无需连接设备或提供凭据。预期输出如下。
+预期输出
 
 ```text
 C++ SDK 1.5.1
 Core 1.5.1
 ```
+
+如需连接设备，请前往[设备发现与反馈](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Discovery-and-feedback-zh-CN)。如需编译自己的应用，请继续阅读下文。
 
 ## 2. 链接应用程序
 

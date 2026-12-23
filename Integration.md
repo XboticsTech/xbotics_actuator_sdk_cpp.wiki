@@ -4,34 +4,43 @@
 
 The SDK ships as prebuilt shared libraries. Keep `cmake/`, `include/` and `lib/` from the same release together. You only need to compile the examples and your application.
 
-## 1. Choose your package
+## 1. Download and verify
 
-Run `uname -m` and `dpkg --print-architecture` on the target. Choose the package for the userspace ABI. A 64-bit kernel can run 32-bit applications.
+On the target Ubuntu system, run `dpkg --print-architecture`. Select the matching package even if `uname -m` reports a different kernel architecture.
 
-| Ubuntu ABI | SDK directory | Application ABI |
+| Command output | Platform | Download |
 |---|---|---|
-| amd64 | linux_x86_64 | x86-64 |
-| arm64 | linux_arm64 | AArch64 |
-| armhf | linux_armv7l | ARMv7 hard-float |
+| `amd64` | Linux x86_64 | [x86_64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-x86_64.tar.gz) |
+| `arm64` | Linux ARM64 | [arm64.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-arm64.tar.gz) |
+| `armhf` | Linux ARMv7 hard-float | [armv7l.tar.gz](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/pnd-actuator-sdk-cpp-1.5.1-linux-armv7l.tar.gz) |
 
-Download one matching archive and `SHA256SUMS` from [v1.5.1](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/tag/v1.5.1) into an empty directory. Run the following commands there on Ubuntu 22.04. Stop if verification fails.
+Save one archive and [SHA256SUMS](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/releases/download/v1.5.1/SHA256SUMS) in an empty directory. Run these commands there. Continue only if the selected file reports `OK`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS &&
 tar -xzf pnd-actuator-sdk-cpp-1.5.1-linux-*.tar.gz &&
-cd pnd-actuator-sdk-cpp-1.5.1-linux-*/ &&
-sudo apt-get install build-essential cmake libssl3 libuv1 &&
-cmake -S . -B build &&
-cmake --build build --parallel &&
+cd pnd-actuator-sdk-cpp-1.5.1-linux-*/
+```
+
+### Build the examples on Ubuntu 22.04
+
+If you cloned the repository, start here from its root. The version check requires no device or credentials.
+
+```sh
+sudo apt-get install build-essential cmake libssl3 libuv1
+cmake -S . -B build
+cmake --build build --parallel
 ./build/sdk_version
 ```
 
-The offline example requires no device or credentials. Expect the following output.
+Expected output
 
 ```text
 C++ SDK 1.5.1
 Core 1.5.1
 ```
+
+To test a device now, go to [Discovery and feedback](https://github.com/XboticsTech/xbotics_actuator_sdk_cpp/wiki/Discovery-and-feedback). To build your own application, continue below.
 
 ## 2. Link your application
 
